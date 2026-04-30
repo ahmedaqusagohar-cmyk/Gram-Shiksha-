@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gram Shiksha | Nurturing Rural India's Future</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=PT+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js CDN for infographics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef7e8;
+            color: #2c3e2f;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* earthy & natural palette */
+        :root {
+            --earth-green: #3b6e3e;
+            --brown-soil: #8b5a2b;
+            --sky-mist: #bcd9e6;
+            --warm-cream: #fff6e8;
+            --wood-dark: #5d3a1a;
+            --leaf-light: #cbe5c4;
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9dfc7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6f4e2e;
+            border-radius: 10px;
+        }
+
+        /* musical bar */
+        .music-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(59, 110, 62, 0.9);
+            backdrop-filter: blur(6px);
+            padding: 10px 18px;
+            border-radius: 60px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: 1px solid #e9c89b;
+        }
+        .music-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #fef2da;
+            transition: 0.2s;
+        }
+        .music-btn:hover {
+            transform: scale(1.05);
+            color: #ffecb3;
+        }
+        .music-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #ffefcf;
+            letter-spacing: 1px;
+        }
+
+        /* container */
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            padding: 1rem 2rem;
+        }
+
+        /* header / hero */
+        .hero {
+            background: linear-gradient(120deg, #e5f0dc, #fff1df);
+            border-radius: 2rem;
+            padding: 2rem 2rem 2rem 2rem;
+            margin: 1rem 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-text h1 {
+            font-size: 2.7rem;
+            font-weight: 700;
+            color: var(--earth-green);
+            letter-spacing: -0.5px;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-top: 0.6rem;
+            color: #5a3e28;
+            max-width: 550px;
+        }
+        .hero-animation {
+            position: relative;
+            width: 250px;
+            height: 160px;
+        }
+        .walking-child {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            font-size: 4rem;
+            animation: walkCycle 8s infinite ease-in-out;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+        }
+        @keyframes walkCycle {
+            0% { transform: translateX(0px) rotate(0deg);}
+            50% { transform: translateX(130px) rotate(2deg);}
+            100% { transform: translateX(0px) rotate(0deg);}
+        }
+        .book-open {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 3.2rem;
+            animation: gentleFloat 3s infinite alternate;
+        }
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px);}
+            100% { transform: translateY(-12px);}
+        }
+
+        /* section headings */
+        h2 {
+            font-size: 2rem;
+            margin: 1.8rem 0 1rem;
+            border-left: 7px solid var(--brown-soil);
+            padding-left: 1rem;
+            font-weight: 600;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            flex: 1 1 280px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid #e4d5b5;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 28px rgba(0,0,0,0.1);
+        }
+        .card i {
+            font-size: 2.4rem;
+            color: var(--earth-green);
+            margin-bottom: 1rem;
+        }
+        .stat-badge {
+            background: #ebddc0;
+            border-radius: 40px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #5d3a1a;
+        }
+
+        /* map container */
+        .map-container {
+            background: #e2d5bd;
+            border-radius: 32px;
+            padding: 1.2rem;
+            margin: 2rem 0;
+        }
+        .interactive-map {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+        }
+        .state-btn {
+            background: #f6efdf;
+            border: none;
+            padding: 0.8rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #3a5c2e;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .state-btn.active, .state-btn:hover {
+            background: #6f9e5c;
+            color: white;
+        }
+        .school-info {
+            margin-top: 1.5rem;
+            background: #fffbf0;
+            border-radius: 28px;
+            padding: 1rem 1.8rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 28px;
+            box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            border: 3px solid #f7ebcf;
+        }
+        .gallery img:hover {
+            transform: scale(1.02);
+        }
+
+        /* quiz */
+        .quiz-card {
+            background: #eef4e6;
+            border-radius: 32px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .quiz-question {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .quiz-option {
+            background: white;
+            margin: 0.6rem 0;
+            padding: 0.6rem 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #ccbb94;
+        }
+        .quiz-option:hover {
+            background: #d9e2c7;
+        }
+        .feedback {
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        /* testimonials / slider */
+        .testimonials {
+            background: #fff4e4;
+            border-radius: 36px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .testimonial-item {
+            text-align: center;
+            font-size: 1.1rem;
+            padding: 1rem;
+        }
+        .testimonial-item i {
+            font-size: 2rem;
+            color: #7b5c3a;
+        }
+
+        /* donate */
+        .donate-section {
+            background: linear-gradient(130deg, #3d6b3b, #b08857);
+            border-radius: 38px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+        .donate-btn {
+            background: #ffd966;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 60px;
+            margin-top: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #2b422b;
+        }
+        .donate-btn:hover {
+            background: #ffc107;
+            transform: scale(0.98);
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            color: #6a4e2a;
+            border-top: 1px solid #dac29c;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 730px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero-text h1 {
+                font-size: 1.9rem;
+            }
+            .hero-animation {
+                width: 180px;
+            }
+        }
+
+        button, .quiz-option {
+            cursor: pointer;
+        }
+        .chart-container {
+            max-width: 500px;
+            margin: 1rem auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="music-bar">
+    <button class="music-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
+    <span class="music-label">🌾 calm raga</span>
+</div>
+<audio id="bgAudio" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+
+<div class="container">
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>🌱 Gram Shiksha <br>तथा ग्रामीण शिक्षा</h1>
+            <p>Empowering village schools — where dreams take root and futures bloom.</p>
+        </div>
+        <div class="hero-animation">
+            <div class="walking-child">🚶‍♀️📚</div>
+            <div class="book-open">📖✨</div>
+        </div>
+    </div>
+
+    <!-- Importance -->
+    <h2><i class="fas fa-seedling"></i> Why Rural Education Matters</h2>
+    <div class="card-grid">
+        <div class="card"><i class="fas fa-chalkboard-user"></i><h3>Foundation of Equity</h3><p>Education in villages bridges urban-rural divide, breaking poverty cycles.</p></div>
+        <div class="card"><i class="fas fa-hand-holding-heart"></i><h3>Community Growth</h3><p>Empowered youth drive local farming, entrepreneurship & self-reliance.</p></div>
+        <div class="card"><i class="fas fa-globe"></i><h3>India's Future</h3><p>Over 65% population resides in villages — true progress starts here.</p></div>
+    </div>
+    
+    <!-- Overview village schools (infra, teachers) -->
+    <h2>🏫 Village Schools: Inside Reality</h2>
+    <div class="card-grid">
+        <div class="card"><i class="fas fa-school"></i><h3>Infrastructure</h3><p>Many have pucca buildings but lack libraries, labs & clean toilets. Only 58% have functional computers (ASER 2024).</p></div>
+        <div class="card"><i class="fas fa-chalkboard"></i><h3>Teachers & Pupil Ratio</h3><p>1 teacher per 35 students on average; multi-grade teaching is common. Dedicated yet under-resourced.</p></div>
+        <div class="card"><i class="fas fa-book-open-reader"></i><h3>Mid-day Meal & Facilities</h3><p>Mid-day meals improve attendance, but drinking water & electricity remain inconsistent in remote areas.</p></div>
+    </div>
+
+    <!-- Challenges -->
+    <h2>⚠️ Deep-rooted Challenges</h2>
+    <div class="card-grid">
+        <div class="card"><i class="fas fa-bus"></i><h3>Transport & Distance</h3><p>Children walk 3-5 km daily; lack of safe transport leads to dropout.</p></div>
+        <div class="card"><i class="fas fa-laptop-code"></i><h3>Digital Divide</h3><p>Only 14% rural schools have internet-enabled computers (NFHS).</p></div>
+        <div class="card"><i class="fas fa-water"></i><h3>Basic Amenities</h3><p>35% schools lack functional girls' toilets & handwash stations.</p></div>
+    </div>
+
+    <!-- Statistics + infographics (literacy chart) -->
+    <h2>📊 Rural Literacy Snapshot</h2>
+    <div class="stat-badge">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 20px;">
+            <div><span class="stat-number">67%</span><br>Rural literacy (India 2024)</div>
+            <div><span class="stat-number">77%</span><br>Male | <span class="stat-number">57%</span><br>Female rural</div>
+            <div><span class="stat-number">~20%</span><br>Upper primary dropouts</div>
+        </div>
+        <div class="chart-container"><canvas id="literacyChart" width="400" height="200" style="max-width:100%; height:auto;"></canvas></div>
+    </div>
+
+    <!-- Success stories -->
+    <h2>🌟 Rising Stars: Success Stories</h2>
+    <div class="card-grid">
+        <div class="card"><i class="fas fa-female"></i><h3>Priya Kumari, Bihar</h3><p>From a one-room school in Madhepura to becoming an IAS officer — her journey inspires 500+ girls in her village.</p></div>
+        <div class="card"><i class="fas fa-microchip"></i><h3>Ramesh B., Tamil Nadu</h3><p>Studied in a panchayat school, now leads rural drone-tech startup helping farmers.</p></div>
+        <div class="card"><i class="fas fa-heart"></i><h3>Kamla Bal Vidyalaya (Rajasthan)</h3><p>Transformed from dilapidated building to smart school with solar labs — 100% pass rate 2024.</p></div>
+    </div>
+
+    <!-- Government initiatives -->
+    <h2>📜 Govt Schemes Nurturing Rural Schools</h2>
+    <div class="card-grid">
+        <div class="card"><i class="fas fa-building"></i><h3>Samagra Shiksha Abhiyan</h3><p>Integrated scheme for infrastructure, digital classrooms & teacher training in rural areas.</p></div>
+        <div class="card"><i class="fas fa-wifi"></i><h3>PM e-Vidya & BharatNet</h3><p>DIKSHA platform + digital classrooms reaching remote schools via BLCs.</p></div>
+        <div class="card"><i class="fas fa-utensils"></i><h3>PM POSHAN (MDM)</h3><p>Improved nutrition & attendance; now fortified meals and kitchen gardens encouraged.</p></div>
+    </div>
+
+    <!-- Interactive Map (states with rural schools count - UI demo) -->
+    <h2>🗺️ Rural Schools Across States (Interactive)</h2>
+    <div class="map-container">
+        <div class="interactive-map">
+            <button class="state-btn" data-state="Uttar Pradesh">Uttar Pradesh</button>
+            <button class="state-btn" data-state="Bihar">Bihar</button>
+            <button class="state-btn" data-state="Maharashtra">Maharashtra</button>
+            <button class="state-btn" data-state="West Bengal">West Bengal</button>
+            <button class="state-btn" data-state="Rajasthan">Rajasthan</button>
+            <button class="state-btn" data-state="Madhya Pradesh">Madhya Pradesh</button>
+        </div>
+        <div id="schoolInfo" class="school-info">
+            🌾 Select a state to see number of rural schools & govt aided status.
+        </div>
+    </div>
+
+    <!-- Photo Gallery (real-life feel using Unsplash free pics embedded via images) -->
+    <h2>📸 Glimpses of Village Schools</h2>
+    <div class="gallery">
+        <img src="https://picsum.photos/id/20/400/300" alt="village school children">
+        <img src="https://picsum.photos/id/180/400/300" alt="rural classroom">
+        <img src="https://picsum.photos/id/85/400/300" alt="kids under tree learning">
+        <img src="https://picsum.photos/id/266/400/300" alt="midday meal">
+        <img src="https://picsum.photos/id/159/400/300" alt="teacher with blackboard">
+    </div>
+
+    <!-- Quiz -->
+    <h2>🧠 Test Your Knowledge: Rural Education</h2>
+    <div class="quiz-card" id="quizBlock">
+        <div class="quiz-question" id="quizQuestion">What percentage of rural households in India have access to functional computers in schools?</div>
+        <div id="quizOptions"></div>
+        <div id="quizFeedback" class="feedback"></div>
+    </div>
+
+    <!-- Testimonials -->
+    <h2>❤️ True Voices</h2>
+    <div class="testimonials" id="testimonialSlider">
+        <div class="testimonial-item" id="testimonialText">“Our school got a library after 20 years! Now I read storybooks and dream of becoming a doctor.” — Sunita, Class 7, Rajasthan</div>
+        <div style="text-align:center; margin-top:12px"><button id="nextTesti" style="background:#b58b5a; border:none; padding:6px 16px; border-radius:40px; color:white;">↻ Next Story</button></div>
+    </div>
+
+    <!-- Donate section (UI only) -->
+    <div class="donate-section">
+        <i class="fas fa-hand-holding-heart" style="font-size: 3rem;"></i>
+        <h3>Support a Village School</h3>
+        <p>Your contribution can bring books, digital labs, clean water or teacher training. Every grain of support matters.</p>
+        <button class="donate-btn" id="fakeDonateBtn">💚 Sponsor a Classroom (UI Demo)</button>
+        <p style="font-size:0.8rem; margin-top:1rem;">*Demo — awareness purposes only</p>
+    </div>
+    <footer>
+        © Gram Shiksha Initiative — Celebrating rural resilience | Data based on UDISE+ 2023-24 & ASER Reports
+    </footer>
+</div>
+
+<script>
+    // ---------- Audio control ----------
+    const audio = document.getElementById('bgAudio');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    let isPlaying = false;
+    // Attempt autoplay policy - but user interaction later, but we set initial mute attempt?
+    playPauseBtn.addEventListener('click', () => {
+        if (isPlaying) {
+            audio.pause();
+            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        } else {
+            audio.play().catch(e => console.log("autoplay blocked, user triggered"));
+            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        }
+        isPlaying = !isPlaying;
+    });
+    // audio volume low
+    audio.volume = 0.3;
+
+    // ---------- Interactive Map data ----------
+    const schoolData = {
+        "Uttar Pradesh": "📚 125,000+ rural schools | High enrollment but teacher shortage",
+        "Bihar": "🏫 72,400 elementary schools | 48% have electricity, rising PM-USHA support",
+        "Maharashtra": "🌾 63,200 rural schools | Zilla Parishad schools improving digital access",
+        "West Bengal": "📖 58,000+ primary schools | Mid-day meal & Sabooj Sathi scheme",
+        "Rajasthan": "🏜️ 54,000 rural schools | Rajshala Darpan digital initiative active",
+        "Madhya Pradesh": "🌳 68,000+ govt rural schools | CM Rise schools upgradation"
+    };
+    const btns = document.querySelectorAll('.state-btn');
+    const infoDiv = document.getElementById('schoolInfo');
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const state = btn.getAttribute('data-state');
+            infoDiv.innerHTML = `📍 ${state}: ${schoolData[state] || "Data improving, many functional village schools."}`;
+        });
+    });
+    // default
+    infoDiv.innerHTML = "📍 Click any state: rural school coverage & schemes info.";
+
+    // ---------- Quiz logic ----------
+    const quizData = [
+        {
+            question: "What percentage of rural schools have access to computers with internet?",
+            options: ["~14%", "~32%", "~55%", "~8%"],
+            correct: "~14%"
+        },
+        {
+            question: "Which government scheme provides mid-day meals in rural schools?",
+            options: ["Beti Bachao Beti Padhao", "PM POSHAN (earlier MDM)", "Samagra Shiksha", "Eklavya Model School"],
+            correct: "PM POSHAN (earlier MDM)"
+        },
+        {
+            question: "As per ASER 2023, the average student-teacher ratio in rural primary schools is around:",
+            options: ["1:25", "1:33", "1:45", "1:18"],
+            correct: "1:33"
+        }
+    ];
+    let quizIndex = 0;
+    function loadQuiz() {
+        const q = quizData[quizIndex];
+        document.getElementById('quizQuestion').innerText = q.question;
+        const optsDiv = document.getElementById('quizOptions');
+        optsDiv.innerHTML = '';
+        q.options.forEach(opt => {
+            const optDiv = document.createElement('div');
+            optDiv.classList.add('quiz-option');
+            optDiv.innerText = opt;
+            optDiv.addEventListener('click', () => {
+                const feedback = document.getElementById('quizFeedback');
+                if(opt === q.correct) {
+                    feedback.innerHTML = '✅ Excellent! ' + opt + ' is correct. 🌟';
+                    feedback.style.color = '#2b6e2f';
+                    // next question after delay
+                    setTimeout(() => {
+                        quizIndex = (quizIndex + 1) % quizData.length;
+                        loadQuiz();
+                        feedback.innerHTML = '';
+                    }, 1500);
+                } else {
+                    feedback.innerHTML = '❌ Not quite. The correct answer is: ' + q.correct + '. Keep learning!';
+                    feedback.style.color = '#b84c1c';
+                }
+            });
+            optsDiv.appendChild(optDiv);
+        });
+    }
+    loadQuiz();
+
+    // Testimonials carousel
+    const testimonialsList = [
+        "“With a digital class in our village school, I topped 10th grade. Now I teach coding to juniors!” — Vikas, Maharashtra",
+        "“Our school now has clean water and a separate girls' toilet — attendance doubled.” — Asha Teacher, MP",
+        "“I studied under a banyan tree; today I'm a civil engineer. Village schools need our love.” — Arun, Bihar",
+        "“PM e-Vidya helped our school get smart boards. Learning is so joyful!” — Meena, Rajasthan"
+    ];
+    let testiIdx = 0;
+    const testiElem = document.getElementById('testimonialText');
+    document.getElementById('nextTesti').addEventListener('click', () => {
+        testiIdx = (testiIdx + 1) % testimonialsList.length;
+        testiElem.innerText = testimonialsList[testiIdx];
+    });
+
+    // donation alert (UI only)
+    document.getElementById('fakeDonateBtn').addEventListener('click', () => {
+        alert("✨ This is a demo 'Support a School' UI. In reality, it would lead to a trusted crowdfunding portal for rural education. Thank you for caring! ✨");
+    });
+
+    // ---------- Literacy Bar Chart (Infographic) ----------
+    const ctx = document.getElementById('literacyChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Rural Male', 'Rural Female', 'Urban Male', 'Urban Female'],
+            datasets: [{
+                label: 'Literacy Rate (%)',
+                data: [77, 57, 89, 81],
+                backgroundColor: ['#6f9e5c', '#b9a567', '#3b6e3e', '#9e7b54'],
+                borderRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: { callbacks: { label: (ctx) => `${ctx.raw}% literate` } }
+            }
+        }
+    });
+
+    // small animation for book opening / children hint: already present via css
+
+    // additional random leaf effect (soft)
+    const style = document.createElement('style');
+    style.textContent = `
+        .hero-animation .walking-child, .book-open { pointer-events: none; }
+        .stat-number { transition: all 0.1s ease; }
+        button:active { transform: scale(0.96);}
+    `;
+    document.head.appendChild(style);
+
+    // soft background music approach: if autoplay fails, user can start via button.
+    // ensure on first user click anywhere optional: but we already have button.
+    // for mobile friendliness, audio context button.
+    window.addEventListener('load', () => {
+        // attempt silent autoplay not allowed, but music bar shows.
+        // set default icon to play
+    });
+</script>
+</body>
+</html>
